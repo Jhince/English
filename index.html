@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiconPrep — University Academic English Exam Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">LP</div>
+        <div>
+          <h1 class="brand-title">LexiconPrep</h1>
+          <p class="brand-sub">Uni English Final Studio</p>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Study Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon" aria-hidden="true">◫</span>
+          <span>Word List &amp; Cards</span>
+          <span class="nav-badge" id="navVocabCount">55</span>
+        </button>
+
+        <div class="nav-group-label">Prep Test Tasks</div>
+        <button class="nav-item" data-view="task1">
+          <span class="nav-icon" aria-hidden="true">01</span>
+          <span>Academic Register</span>
+          <span class="nav-status" id="status-task1"></span>
+        </button>
+        <button class="nav-item" data-view="task2">
+          <span class="nav-icon" aria-hidden="true">02</span>
+          <span>Phrasal Verbs</span>
+          <span class="nav-status" id="status-task2"></span>
+        </button>
+        <button class="nav-item" data-view="task3">
+          <span class="nav-icon" aria-hidden="true">03</span>
+          <span>Definitions Match</span>
+          <span class="nav-status" id="status-task3"></span>
+        </button>
+        <button class="nav-item" data-view="task4">
+          <span class="nav-icon" aria-hidden="true">04</span>
+          <span>Langston Cloze</span>
+          <span class="nav-status" id="status-task4"></span>
+        </button>
+
+        <div class="nav-group-label">Exam Simulation</div>
+        <button class="nav-item" data-view="blitz">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span>Rapid MCQ Blitz</span>
+          <span class="nav-badge">24</span>
+        </button>
+        <button class="nav-item nav-exam" data-view="mock-exam">
+          <span class="nav-icon" aria-hidden="true">⏱</span>
+          <span>Full Mock Exam</span>
+          <span class="nav-badge">3 Forms</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>Weak Words Drill</span>
+          <span class="nav-badge warn" id="navWeakCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="secondary-btn full-width" id="openConfusablesBtn">
+          <span>⚖ Confusable Pairs Guide</span>
+        </button>
+        <div class="sidebar-tools">
+          <button class="ghost-btn" id="themeToggleBtn" title="Toggle Dark/Light mode">
+            <span id="themeIcon">☾</span> <span id="themeLabel">Dark</span>
+          </button>
+          <button class="ghost-btn danger-text" id="resetProgressBtn" title="Reset saved progress">
+            Reset
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="Open navigation">☰</button>
+        <div class="topbar-context">
+          <span class="topbar-crumb" id="topbarTitle">Study Dashboard</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="readiness-pill" id="readinessPill" title="Mastered words + completed tasks">
+            <span class="readiness-dot"></span>
+            <span id="readinessText">0% Ready</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Confusable Pairs & Exam Traps Modal -->
+  <div class="modal-overlay" id="confusablesModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confusablesTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="confusablesTitle">Exam Traps &amp; Confusable Pairs</h2>
+          <p class="muted">High-value distinctions tested directly in your university exam.</p>
+        </div>
+        <button class="icon-btn" id="closeConfusablesBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="confusablesBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="variants.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
